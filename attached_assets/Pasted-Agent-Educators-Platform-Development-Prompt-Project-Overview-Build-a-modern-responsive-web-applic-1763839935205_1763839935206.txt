@@ -1,0 +1,454 @@
+Agent Educators Platform - Development Prompt
+Project Overview
+Build a modern, responsive web application called "Agent Educators" - a platform that teaches educators how to create and share AI-powered teaching agents for their specific subjects and curricula.
+Technical Stack
+
+Frontend: React with TypeScript
+Styling: Tailwind CSS
+Backend: Node.js/Express
+Database: PostgreSQL (or SQLite for MVP)
+Authentication: JWT-based auth
+Hosting: Deploy-ready for Replit/Vercel
+
+Core Features to Build
+1. Homepage
+Hero Section:
+
+Compelling headline: "Empower Your Teaching with AI Agents You Build Yourself"
+Subheading explaining the platform's mission
+CTA buttons: "Start Learning" (to courses) and "Join Community" (to signup)
+Background: Modern, education-focused design
+
+Three Value Propositions:
+
+Learn: "Master AI agent creation with step-by-step courses"
+Build: "Create custom tutors for your specific curriculum"
+Share: "Join a community of innovative educators"
+
+Featured Section:
+
+Showcase 3-4 example AI agents (with placeholders for now)
+Each showing: Subject, Exam Board, Creator name, Brief description
+"View Gallery" button
+
+Call-to-Action Footer:
+
+Email signup for early access/newsletter
+Social proof counter (e.g., "Join 500+ educators already building")
+
+2. Course Section (/courses)
+Course Catalog Page:
+
+Grid layout showing available courses
+Each course card displays:
+
+Course title
+Duration estimate
+Difficulty level (Beginner/Intermediate/Advanced)
+Brief description
+"Free" or "Premium" badge
+Enroll button
+
+
+
+Initial Course Structure (create placeholder for one complete course):
+Course: "Building Your First AI Subject Tutor"
+
+Module 1: Understanding AI Agents for Education
+
+What are AI agents?
+How they differ from standard ChatGPT
+Use cases in education
+
+
+Module 2: Prompt Engineering Fundamentals
+
+Writing effective system prompts
+Curriculum mapping
+Exam board specifications
+
+
+Module 3: Building Your First Agent
+
+Choosing your platform (Custom GPT/Claude Project)
+Step-by-step build tutorial
+Testing and iteration
+
+
+Module 4: Advanced Techniques
+
+Adding knowledge bases
+Creating assessment tools
+Multimodal capabilities
+
+
+Module 5: Sharing and Scaling
+
+Publishing your agent
+Gathering feedback
+Community best practices
+
+
+
+Course Page Features:
+
+Video placeholder sections
+Downloadable resources section (PDF templates, prompt libraries)
+Progress tracking
+Comment/discussion section for each module
+Certificate of completion (visual badge)
+
+3. AI Toolbox Directory (/toolbox)
+Curated AI Tools Database:
+Create a filterable/searchable directory with categories:
+Categories:
+
+Content Creation
+Assessment & Feedback
+Lesson Planning
+Student Engagement
+Administrative Tasks
+Professional Development
+
+Each Tool Entry Contains:
+
+Tool name
+Logo/icon
+Category tags
+Brief description (2-3 sentences)
+Key features (bullet points)
+Pricing model (Free/Freemium/Paid)
+Best for: (e.g., "GCSE Science teachers")
+Link to tool
+"Submit a Tool" option for community contributions
+
+Tools to Include Initially (at least 15-20):
+
+ChatGPT/Custom GPTs
+Claude/Projects
+Gemini
+Perplexity
+Curipod
+MagicSchool AI
+Diffit
+Eduaide.ai
+Brisk Teaching
+Khanmigo
+Quizlet AI
+Gradescope
+Turnitin AI detector
+Otter.ai
+Canva AI
+etc.
+
+4. Agent Gallery/Marketplace (/gallery)
+Community-Shared Agents:
+Gallery View:
+
+Card-based grid layout
+Each agent card shows:
+
+Agent name
+Subject (e.g., "WJEC GCSE Computer Science")
+Exam board/curriculum
+Creator name (with profile link)
+Brief description (50 words)
+Tags (e.g., "Revision", "Assessment", "Practical Tasks")
+User rating (5-star system)
+"View Details" button
+"Use This Agent" link
+
+
+
+Filters:
+
+Subject area dropdown
+Exam board (GCSE/IGCSE/A-Level/IB)
+Type (Tutor/Assessment/Revision/Planning)
+Free/Premium toggle
+
+Agent Detail Page:
+
+Full description
+How to use it (setup instructions)
+Example prompts/use cases
+Creator profile and bio
+User reviews/comments
+Related agents suggestions
+"Submit Your Agent" CTA
+
+Submission Form for Educators:
+
+Agent name
+Subject & exam board
+Description
+Platform (Custom GPT/Claude Project/Other)
+Link to agent
+Example use cases
+Tags
+
+5. User Authentication & Profiles
+Registration/Login:
+
+Email/password signup
+Social auth (Google) optional
+Email verification
+Password reset functionality
+
+User Profile (/profile):
+
+Display name
+Bio (teaching subjects, experience)
+School/Institution (optional)
+Profile picture upload
+Teaching qualifications/certifications
+ADE/Google Educator badges (if applicable)
+
+Dashboard (/dashboard):
+
+Enrolled courses with progress
+Saved agents (favorites)
+My submitted agents
+Activity feed
+Upcoming webinars/events (placeholder)
+
+6. Community Features
+Discussion Forum (/community):
+
+Topic categories:
+
+Course Q&A
+Agent Builds
+Best Practices
+Success Stories
+Feature Requests
+
+
+
+Basic Forum Features:
+
+Create new thread
+Reply to threads
+Like/upvote posts
+Search functionality
+Pinned/featured threads
+
+7. Blog/Resources Section (/resources)
+Blog Layout:
+
+Article listings with:
+
+Featured image
+Title
+Author
+Date
+Excerpt
+Read time
+Category tags
+
+
+
+Initial Article Topics (create 3-5 placeholder articles):
+
+"Getting Started with AI Agents in Your Classroom"
+"5 Prompt Templates Every Teacher Needs"
+"Case Study: How Sarah Built a GCSE Biology Tutor"
+"The Ethics of AI in Education: A Teacher's Guide"
+"Comparing AI Platforms: Which is Best for Your Subject?"
+
+8. Admin Panel (/admin)
+Dashboard with:
+
+User management (view, approve, remove)
+Course content management
+Agent submission approval queue
+Toolbox entry management
+Analytics overview:
+
+Total users
+Course enrollments
+Agent submissions
+Traffic stats
+
+
+
+Design Requirements
+Overall Aesthetic:
+
+Clean, modern, professional
+Education-focused but not childish
+Trust-building (credibility indicators)
+Accessible (WCAG AA compliance)
+Mobile-responsive throughout
+
+Color Scheme Suggestion:
+
+Primary: Professional blue (#2563EB)
+Secondary: Warm accent (coral/orange #F97316)
+Neutral: Grays for text and backgrounds
+Success: Green for achievements/CTAs
+Education-friendly: Not too corporate, approachable
+
+Typography:
+
+Clear, readable fonts (Inter, Open Sans, or similar)
+Good hierarchy (H1-H6 properly used)
+Readable body text (16px minimum)
+
+Components Needed:
+
+Navigation bar (sticky)
+Footer with links and newsletter signup
+Call-to-action buttons (primary, secondary styles)
+Course cards
+Tool cards
+Agent cards
+User avatars
+Progress bars
+Badges/certificates
+Modal windows
+Toast notifications
+Loading states
+Empty states ("No courses yet")
+
+Database Schema
+Users Table:
+
+id, email, password_hash, name, bio, profile_picture_url, school, qualifications, role (user/admin), created_at, updated_at
+
+Courses Table:
+
+id, title, description, difficulty, duration, is_premium, thumbnail_url, created_at, updated_at
+
+Modules Table:
+
+id, course_id, title, order, content, created_at
+
+Enrollments Table:
+
+id, user_id, course_id, progress, completed, enrolled_at
+
+Agents Table:
+
+id, creator_id, name, subject, exam_board, description, platform, agent_url, tags, status (pending/approved), rating, created_at
+
+Tools Table:
+
+id, name, description, category, pricing_model, features, website_url, logo_url, created_at
+
+Forum_Posts Table:
+
+id, user_id, category, title, content, likes, created_at, updated_at
+
+Forum_Replies Table:
+
+id, post_id, user_id, content, likes, created_at
+
+Blog_Posts Table:
+
+id, author_id, title, content, excerpt, featured_image, category, published_at
+
+Key User Flows
+New User Journey:
+
+Lands on homepage → Sees value proposition
+Clicks "Start Learning" → Views course catalog
+Signs up to enroll → Creates account
+Enrolls in free course → Begins Module 1
+Completes course → Downloads certificate
+Browses agent gallery → Gets inspired
+Submits own agent → Joins community
+
+Returning User Journey:
+
+Logs in → Sees dashboard
+Continues course progress
+Browses new tools in directory
+Checks forum for discussions
+Submits feedback/questions
+
+MVP Priorities (Phase 1)
+Build these features first:
+
+✅ Homepage with hero and value props
+✅ User authentication (signup/login)
+✅ One complete course with modules
+✅ AI Toolbox directory (at least 15 tools)
+✅ Agent gallery with 5-10 example agents
+✅ Basic user profile
+✅ Email capture for newsletter
+✅ Responsive design
+
+Future Enhancements (Phase 2+)
+
+Payment integration for premium courses
+Video hosting for course content
+Live webinar integration
+Advanced analytics
+Certification system
+Mobile app
+API for agent submission
+Integration with LMS platforms
+Mentorship matching
+Regional communities (by country/exam board)
+
+Technical Considerations
+Performance:
+
+Lazy loading for images
+Code splitting for routes
+Caching strategy
+Optimized database queries
+
+Security:
+
+Input sanitization
+SQL injection prevention
+XSS protection
+Rate limiting on APIs
+Secure password storage (bcrypt)
+HTTPS enforcement
+
+SEO:
+
+Meta tags for all pages
+Semantic HTML
+Sitemap generation
+Open Graph tags
+Schema markup for courses
+
+Content to Prepare
+You'll need to provide:
+
+Logo design (or text-based logo initially)
+Course materials (videos, PDFs, templates)
+Example agents (descriptions and links)
+Initial blog articles
+Tool descriptions
+About page content
+Terms of Service
+Privacy Policy
+
+Success Metrics to Track
+
+User registrations
+Course enrollments
+Course completion rates
+Agent submissions
+Community engagement (posts, replies)
+Email list growth
+Time on site
+Return visitor rate
+
+
+Implementation Instructions for Replit
+Please build this application with:
+
+Clean, modular code structure
+Comments explaining key sections
+Environment variables for sensitive data
+README with setup instructions
+Seed data for demonstration
+Mobile-first responsive design
+
+Start with the MVP priorities and create a foundation that can be easily extended with
