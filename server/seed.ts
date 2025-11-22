@@ -5,10 +5,23 @@ import {
   tools,
   agents,
   blogPosts,
+  users,
+  forumPosts,
 } from "@shared/schema";
 
 async function seed() {
   console.log("🌱 Seeding database...");
+
+  // Create system admin user for blog/forum content
+  console.log("Creating admin user...");
+  const [adminUser] = await db.insert(users).values({
+    id: "admin-system-user",
+    email: "admin@agenteduc.com",
+    firstName: "Agent",
+    lastName: "Educators",
+  }).onConflictDoNothing().returning();
+
+  const adminId = adminUser?.id || "admin-system-user";
 
   // Seed Courses
   console.log("Creating courses...");
@@ -216,13 +229,114 @@ async function seed() {
     },
   ]);
 
+  // Seed Forum Posts
+  console.log("Creating forum posts...");
+  await db.insert(forumPosts).values([
+    {
+      userId: adminId,
+      title: "Getting Started with ChatGPT Custom GPTs",
+      content: "I've just created my first custom GPT for teaching AP Biology, and the experience has been amazing! Here's what I did:\n\n1. Started with the official OpenAI guide\n2. Uploaded my course curriculum as a knowledge base\n3. Wrote detailed instructions for the AI to follow exam board specifications\n4. Tested extensively with past exam questions\n\nThe students are already loving it! Has anyone else tried this? Would love to hear your experiences.",
+      category: "Agent Builds",
+      likes: 12,
+      isPinned: false,
+    },
+    {
+      userId: adminId,
+      title: "Best Practices for Prompt Engineering in Education",
+      content: "After working with AI agents for the past few months, here are the key lessons I've learned:\n\n1. Specificity is crucial - the more detail in your instructions, the better\n2. Test with real student work, not just theoretical examples\n3. Update your prompts based on student feedback\n4. Always have a human in the loop for grading\n\nWhat practices have you found most effective?",
+      category: "Best Practices",
+      likes: 28,
+      isPinned: true,
+    },
+    {
+      userId: adminId,
+      title: "Success Story: My Year 9 Students Built Their Own AI Tutors",
+      content: "This term, I had my Year 9 students learn about prompt engineering and each build their own AI tutor for a topic of their choice. The results were incredible:\n\n- Students deepened their understanding by teaching the AI\n- They learned about biases and limitations of AI\n- The tutors they created actually helped their classmates study\n\nIt was the most engaged I've ever seen my class. Has anyone tried having students build their own agents?",
+      category: "Success Stories",
+      likes: 45,
+      isPinned: true,
+    },
+  ]);
+
+  // Seed Agents
+  console.log("Creating sample agents...");
+  await db.insert(agents).values([
+    {
+      creatorId: adminId,
+      name: "GCSE Biology Tutor",
+      subject: "Biology",
+      description: "A comprehensive AI tutor for AQA GCSE Biology. Covers all topics from the specification with exam-style questions, model answers, and detailed explanations.",
+      examBoard: "AQA",
+      platform: "Custom GPT",
+      status: "approved",
+      tags: ["Biology", "GCSE", "Science", "AQA"],
+      rating: 4.8,
+      ratingCount: 24,
+    },
+    {
+      creatorId: adminId,
+      name: "A-Level Chemistry Problem Solver",
+      subject: "Chemistry",
+      description: "Expert problem-solving tutor for A-Level Chemistry. Specializes in mechanism explanations, calculation walkthroughs, and practical experiment guidance.",
+      examBoard: "OCR",
+      platform: "Claude Project",
+      status: "approved",
+      tags: ["Chemistry", "A-Level", "Science", "OCR"],
+      rating: 4.6,
+      ratingCount: 18,
+    },
+    {
+      creatorId: adminId,
+      name: "English Literature Essay Coach",
+      subject: "English Literature",
+      description: "Help students craft compelling literary essays. Guides them through analysis techniques, essay structure, and textual reference integration for GCSE English Literature.",
+      examBoard: "Edexcel",
+      platform: "Custom GPT",
+      status: "approved",
+      tags: ["English", "Literature", "GCSE", "Essays"],
+      rating: 4.9,
+      ratingCount: 32,
+    },
+    {
+      creatorId: adminId,
+      name: "Mandarin Chinese Language Partner",
+      subject: "Languages",
+      description: "Interactive conversation practice for Mandarin learners. Focuses on conversational fluency, tone practice, and cultural context from beginner to intermediate level.",
+      examBoard: "Pearson",
+      platform: "Claude Project",
+      status: "approved",
+      tags: ["Languages", "Mandarin", "Conversation"],
+      rating: 4.7,
+      ratingCount: 22,
+    },
+    {
+      creatorId: adminId,
+      name: "History Essay Structure Mentor",
+      subject: "History",
+      description: "Teaches students how to structure historical essays with clear arguments, evidence integration, and historiographical awareness. Perfect for A-Level History.",
+      examBoard: "AQA",
+      platform: "Custom GPT",
+      status: "approved",
+      tags: ["History", "A-Level", "Essays", "Analysis"],
+      rating: 4.5,
+      ratingCount: 15,
+    },
+    {
+      creatorId: adminId,
+      name: "Psychology Research Method Guide",
+      subject: "Psychology",
+      description: "Master research methods and statistics for A-Level Psychology. Includes study design explanation, statistical analysis, and exam-specific guidance.",
+      examBoard: "Edexcel",
+      platform: "Claude Project",
+      status: "approved",
+      tags: ["Psychology", "Research", "Statistics", "A-Level"],
+      rating: 4.4,
+      ratingCount: 12,
+    },
+  ]);
+
   // Seed Blog Posts
   console.log("Creating blog posts...");
-  // Skip blog posts seeding - they require actual authenticated users
-  // In production, blog posts will be created by admin users via the UI
-  console.log("Skipping blog posts (requires authenticated users)");
-  
-  /*
   await db.insert(blogPosts).values([
     {
       authorId: adminId,
@@ -265,7 +379,6 @@ async function seed() {
       readTime: "9 min read",
     },
   ]);
-  */
 
   console.log("✅ Seeding completed successfully!");
 }
