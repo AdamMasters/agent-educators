@@ -55,7 +55,7 @@ export default function CourseDetail() {
           variant: "destructive",
         });
         setTimeout(() => {
-          window.location.href = "/api/login";
+          window.location.href = "/auth";
         }, 500);
         return;
       }
@@ -280,7 +280,7 @@ export default function CourseDetail() {
                         size="lg"
                         data-testid="button-login-to-enroll"
                       >
-                        <a href="/api/login">Log In to Enroll</a>
+                        <a href="/auth">Log In to Enroll</a>
                       </Button>
                     ) : (
                       <Button 

@@ -122,7 +122,7 @@ export function Navigation() {
             </DropdownMenu>
           ) : (
             <Button asChild size="sm" data-testid="button-login">
-              <a href="/api/login">Log In</a>
+              <a href="/auth">Log In</a>
             </Button>
           )}
 

@@ -28,7 +28,7 @@ export default function Landing() {
             
             <div className="flex flex-wrap gap-4 justify-center pt-4">
               <Button asChild size="lg" className="min-h-12 px-8 text-base" data-testid="button-get-started">
-                <a href="/api/login">Get Started Free</a>
+                <a href="/auth">Get Started Free</a>
               </Button>
               <Button asChild variant="outline" size="lg" className="min-h-12 px-8 text-base" data-testid="button-explore">
                 <a href="#features">Explore Features</a>
@@ -212,7 +212,7 @@ export default function Landing() {
             className="min-h-12 px-8 text-base"
             data-testid="button-cta-signup"
           >
-            <a href="/api/login">Get Started Now</a>
+            <a href="/auth">Get Started Now</a>
           </Button>
         </div>
       </section>
