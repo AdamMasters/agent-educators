@@ -17,6 +17,8 @@ async function seed() {
   const [adminUser] = await db.insert(users).values({
     id: "admin-system-user",
     email: "admin@agenteduc.com",
+    username: "admin",
+    password: "hashed_password_placeholder", // Since this is a seed file, we use a placeholder or should hash it if we want it usable
     firstName: "Agent",
     lastName: "Educators",
   }).onConflictDoNothing().returning();

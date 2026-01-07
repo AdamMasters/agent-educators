@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAuth } from "./auth";
 import { z } from "zod";
 import {
   insertCourseSchema,
@@ -17,27 +17,13 @@ import {
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
-  await setupAuth(app);
-
-  // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      if (!user) {
-        return res.status(404).json({ message: "User not found" });
-      }
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
+  setupAuth(app);
 
   // User Profile routes
-  app.patch('/api/user/profile', isAuthenticated, async (req: any, res) => {
+  app.patch('/api/user/profile', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const updateData = req.body;
       
       const user = await storage.updateUserProfile(userId, updateData);
@@ -91,7 +77,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/courses', isAuthenticated, async (req: any, res) => {
+  app.post('/api/courses', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
       const courseData = insertCourseSchema.parse(req.body);
       const course = await storage.createCourse(courseData);
@@ -117,7 +104,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/modules', isAuthenticated, async (req: any, res) => {
+  app.post('/api/modules', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
       const moduleData = insertModuleSchema.parse(req.body);
       const module = await storage.createModule(moduleData);
@@ -132,9 +120,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Enrollment routes
-  app.get('/api/enrollments/:courseId', isAuthenticated, async (req: any, res) => {
+  app.get('/api/enrollments/:courseId', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { courseId } = req.params;
       const enrollment = await storage.getEnrollment(userId, courseId);
       res.json(enrollment || null);
@@ -144,9 +133,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/user/enrollments', isAuthenticated, async (req: any, res) => {
+  app.get('/api/user/enrollments', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const enrollments = await storage.getUserEnrollments(userId);
       res.json(enrollments);
     } catch (error: any) {
@@ -155,9 +145,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/enrollments', isAuthenticated, async (req: any, res) => {
+  app.post('/api/enrollments', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const { courseId } = req.body;
       
       // Check if already enrolled
@@ -213,9 +204,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/user/agents', isAuthenticated, async (req: any, res) => {
+  app.get('/api/user/agents', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const agents = await storage.getAgentsByCreator(userId);
       res.json(agents);
     } catch (error: any) {
@@ -224,9 +216,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/agents', isAuthenticated, async (req: any, res) => {
+  app.post('/api/agents', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const agentData = insertAgentSchema.parse({ ...req.body, creatorId: userId });
       const agent = await storage.createAgent(agentData);
       res.status(201).json(agent);
@@ -250,7 +243,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/tools', isAuthenticated, async (req: any, res) => {
+  app.post('/api/tools', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
       const toolData = insertToolSchema.parse(req.body);
       const tool = await storage.createTool(toolData);
@@ -289,9 +283,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/forum/posts', isAuthenticated, async (req: any, res) => {
+  app.post('/api/forum/posts', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const postData = insertForumPostSchema.parse({ ...req.body, userId });
       const post = await storage.createForumPost(postData);
       res.status(201).json(post);
@@ -315,9 +310,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/forum/replies', isAuthenticated, async (req: any, res) => {
+  app.post('/api/forum/replies', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const replyData = insertForumReplySchema.parse({ ...req.body, userId });
       const reply = await storage.createForumReply(replyData);
       res.status(201).json(reply);
@@ -355,9 +351,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/blog/posts', isAuthenticated, async (req: any, res) => {
+  app.post('/api/blog/posts', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.sendStatus(401);
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const postData = insertBlogPostSchema.parse({ ...req.body, authorId: userId });
       const post = await storage.createBlogPost(postData);
       res.status(201).json(post);
